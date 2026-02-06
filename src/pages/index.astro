@@ -1,0 +1,271 @@
+---
+// pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Home">
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8 animate-slide-up">
+        <h1 class="text-6xl md:text-7xl font-display font-bold leading-tight">
+          Secure Infrastructure for 
+          <span class="text-gradient">Distributed Systems</span>
+        </h1>
+        <p class="text-xl text-deep-navy/70 leading-relaxed">
+          Open-source event-driven architecture powering resilient edge and cloud solutions. 
+          Built for IoT, messaging, and real-time orchestration.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/products" class="px-8 py-4 bg-deep-navy text-warm-sand rounded-lg font-medium hover:bg-deep-navy/90 transition-all hover:scale-105 hover:shadow-xl">
+            Explore Products
+          </a>
+          <a href="/contact" class="px-8 py-4 border-2 border-deep-navy text-deep-navy rounded-lg font-medium hover:bg-deep-navy hover:text-warm-sand transition-all">
+            Get Started
+          </a>
+        </div>
+      </div>
+      
+      <div class="relative h-[600px] hidden lg:block">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="grid-visualization">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <!-- Hexagonal nodes pattern -->
+              <g class="animate-pulse-slow">
+                <circle cx="200" cy="200" r="8" fill="#0a1628" class="node-center"/>
+                <circle cx="150" cy="150" r="6" fill="#475569" opacity="0.8"/>
+                <circle cx="250" cy="150" r="6" fill="#475569" opacity="0.8"/>
+                <circle cx="100" cy="200" r="6" fill="#475569" opacity="0.8"/>
+                <circle cx="300" cy="200" r="6" fill="#475569" opacity="0.8"/>
+                <circle cx="150" cy="250" r="6" fill="#475569" opacity="0.8"/>
+                <circle cx="250" cy="250" r="6" fill="#475569" opacity="0.8"/>
+              </g>
+              
+              <!-- Connections -->
+              <g stroke="#00d9ff" stroke-width="2" opacity="0.3">
+                <line x1="200" y1="200" x2="150" y2="150" class="connection-line"/>
+                <line x1="200" y1="200" x2="250" y2="150" class="connection-line"/>
+                <line x1="200" y1="200" x2="100" y2="200" class="connection-line"/>
+                <line x1="200" y1="200" x2="300" y2="200" class="connection-line"/>
+                <line x1="200" y1="200" x2="150" y2="250" class="connection-line"/>
+                <line x1="200" y1="200" x2="250" y2="250" class="connection-line"/>
+              </g>
+              
+              <!-- Data flow particles -->
+              <circle cx="200" cy="200" r="4" fill="#00d9ff">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 0,0 L 50,-50"/>
+              </circle>
+              <circle cx="200" cy="200" r="4" fill="#00d9ff">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 0,0 L -50,-50" begin="1s"/>
+              </circle>
+              <circle cx="200" cy="200" r="4" fill="#d76a4f">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 0,0 L 100,0" begin="0.5s"/>
+              </circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-20 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 text-center">
+        <div class="space-y-2">
+          <div class="text-5xl font-display font-bold text-electric-cyan">6+</div>
+          <div class="text-warm-sand/70">Open Source Products</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-5xl font-display font-bold text-electric-cyan">100K+</div>
+          <div class="text-warm-sand/70">Active Deployments</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-5xl font-display font-bold text-electric-cyan">50+</div>
+          <div class="text-warm-sand/70">Enterprise Clients</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-5xl font-display font-bold text-electric-cyan">15+</div>
+          <div class="text-warm-sand/70">EU Projects</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Our Stack</h2>
+        <p class="text-xl text-deep-navy/70">Complete infrastructure for modern distributed systems</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Magistrala -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-electric-cyan/20 transition-colors">
+            <svg class="w-6 h-6 text-electric-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">Magistrala</h3>
+          <p class="text-deep-navy/70 mb-4">Secure IoT platform for device management and data flows across cloud and edge</p>
+          <a href="https://magistrala.absmach.eu" target="_blank" class="text-electric-cyan font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- SuperMQ -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-rust/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-rust/20 transition-colors">
+            <svg class="w-6 h-6 text-rust" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">SuperMQ</h3>
+          <p class="text-deep-navy/70 mb-4">Scalable MQTT messaging platform for real-time IoT communication</p>
+          <a href="/supermq" class="text-rust font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Propeller -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-deep-navy/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-deep-navy/20 transition-colors">
+            <svg class="w-6 h-6 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">Propeller</h3>
+          <p class="text-deep-navy/70 mb-4">WebAssembly orchestration for secure workloads across cloud and edge</p>
+          <a href="/propeller" class="text-deep-navy font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- mProxy -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-electric-cyan/20 transition-colors">
+            <svg class="w-6 h-6 text-electric-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">mProxy</h3>
+          <p class="text-deep-navy/70 mb-4">Multi-protocol IoT gateway with real-time packet manipulation</p>
+          <a href="/mproxy" class="text-electric-cyan font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- S0 -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-rust/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-rust/20 transition-colors">
+            <svg class="w-6 h-6 text-rust" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">S0 Gateway</h3>
+          <p class="text-deep-navy/70 mb-4">Low-power RISC-V IoT gateway for constrained environments</p>
+          <a href="/s0" class="text-rust font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- S1 -->
+        <div class="group p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl hover:-translate-y-2">
+          <div class="w-12 h-12 bg-deep-navy/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-deep-navy/20 transition-colors">
+            <svg class="w-6 h-6 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-display font-semibold mb-3">S1 Gateway</h3>
+          <p class="text-deep-navy/70 mb-4">Industrial Linux RISC-V gateway for robust edge integration</p>
+          <a href="/s1" class="text-deep-navy font-medium inline-flex items-center group-hover:gap-2 transition-all">
+            Learn more 
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <h3 class="text-center text-2xl font-display font-semibold mb-12 text-deep-navy/60">Trusted by Industry Leaders</h3>
+      <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all">
+        <div class="text-4xl font-bold">Nokia</div>
+        <div class="text-4xl font-bold">Intel</div>
+        <div class="text-4xl font-bold">Ericsson</div>
+        <div class="text-4xl font-bold">Telefonica</div>
+        <div class="text-4xl font-bold">Target</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-32 px-6 bg-deep-navy text-warm-sand relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-0 w-96 h-96 bg-electric-cyan rounded-full filter blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-rust rounded-full filter blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h2 class="text-5xl md:text-6xl font-display font-bold mb-6">Ready to Build?</h2>
+      <p class="text-xl text-warm-sand/80 mb-10">Start deploying secure, scalable infrastructure today</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="px-8 py-4 bg-electric-cyan text-deep-navy rounded-lg font-medium hover:bg-electric-cyan/90 transition-all hover:scale-105">
+          Contact Us
+        </a>
+        <a href="/products" class="px-8 py-4 border-2 border-warm-sand text-warm-sand rounded-lg font-medium hover:bg-warm-sand hover:text-deep-navy transition-all">
+          View Documentation
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .connection-line {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: drawLine 2s ease-out forwards;
+  }
+  
+  @keyframes drawLine {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  .node-center {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      r: 8;
+    }
+    50% {
+      opacity: 0.5;
+      r: 12;
+    }
+  }
+</style>

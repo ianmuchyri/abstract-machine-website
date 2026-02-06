@@ -1,0 +1,208 @@
+---
+// pages/services.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  {
+    title: 'Managed Deployments',
+    description: 'End-to-end deployment and operations',
+    details: [
+      'Infrastructure setup and configuration',
+      '24/7 monitoring and support',
+      'Performance optimization',
+      'Security updates and patches',
+      'Backup and disaster recovery',
+      'SLA guarantees'
+    ],
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z'
+  },
+  {
+    title: 'Custom Development',
+    description: 'Tailored solutions for unique requirements',
+    details: [
+      'Custom protocol implementations',
+      'Integration with existing systems',
+      'Feature development and extensions',
+      'Custom hardware firmware',
+      'API design and development',
+      'Performance-critical optimizations'
+    ],
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'
+  },
+  {
+    title: 'Consulting & Architecture',
+    description: 'Expert guidance for your infrastructure',
+    details: [
+      'Architecture design and review',
+      'Technology stack selection',
+      'Security audit and hardening',
+      'Scalability planning',
+      'Migration strategies',
+      'Best practices implementation'
+    ],
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+  },
+  {
+    title: 'Training & Support',
+    description: 'Empower your team with expertise',
+    details: [
+      'On-site and remote training',
+      'Documentation and runbooks',
+      'Technical workshops',
+      'Dedicated support channels',
+      'Knowledge transfer sessions',
+      'Community support access'
+    ],
+    icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'
+  }
+];
+
+const process = [
+  {
+    step: '01',
+    title: 'Discovery',
+    description: 'We analyze your requirements, existing infrastructure, and business goals to design the optimal solution.'
+  },
+  {
+    step: '02',
+    title: 'Planning',
+    description: 'Create detailed technical specifications, timeline, and resource allocation for your project.'
+  },
+  {
+    step: '03',
+    title: 'Implementation',
+    description: 'Execute development and deployment with regular updates and milestone reviews.'
+  },
+  {
+    step: '04',
+    title: 'Support',
+    description: 'Ongoing maintenance, monitoring, and optimization to ensure peak performance.'
+  }
+];
+---
+
+<BaseLayout title="Services">
+  <!-- Hero -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-6xl md:text-7xl font-display font-bold mb-6">
+        Services Built on Experience
+      </h1>
+      <p class="text-2xl text-deep-navy/70 max-w-3xl mx-auto">
+        From deployment to development, we provide comprehensive support for your infrastructure needs
+      </p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8">
+        {services.map((service, index) => (
+          <div class="group p-10 bg-warm-sand rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl">
+            <div class="flex items-start gap-6">
+              <div class="w-16 h-16 bg-electric-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-electric-cyan/20 transition-colors">
+                <svg class="w-8 h-8 text-electric-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={service.icon}/>
+                </svg>
+              </div>
+              
+              <div class="flex-1">
+                <h3 class="text-3xl font-display font-bold mb-2">{service.title}</h3>
+                <p class="text-deep-navy/60 font-medium mb-6">{service.description}</p>
+                
+                <ul class="space-y-3">
+                  {service.details.map((detail) => (
+                    <li class="flex items-start gap-3 text-deep-navy/70">
+                      <svg class="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                      </svg>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-32 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="text-5xl font-display font-bold mb-4">Our Process</h2>
+        <p class="text-xl text-warm-sand/70">A proven approach to delivering results</p>
+      </div>
+      
+      <div class="grid md:grid-cols-4 gap-8">
+        {process.map((phase, index) => (
+          <div class="relative">
+            {index < process.length - 1 && (
+              <div class="hidden md:block absolute top-12 left-1/2 w-full h-0.5 bg-warm-sand/20"></div>
+            )}
+            <div class="relative bg-warm-sand text-deep-navy p-8 rounded-2xl">
+              <div class="text-6xl font-display font-bold text-electric-cyan/20 mb-4">{phase.step}</div>
+              <h3 class="text-2xl font-display font-bold mb-3">{phase.title}</h3>
+              <p class="text-deep-navy/70">{phase.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Approach -->
+  <section class="py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Transparent Pricing</h2>
+        <p class="text-xl text-deep-navy/70">Flexible engagement models to match your needs</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 text-center">
+          <h3 class="text-2xl font-display font-bold mb-4">Project-Based</h3>
+          <p class="text-deep-navy/70 mb-6">Fixed scope and timeline with clear deliverables</p>
+          <div class="text-4xl font-display font-bold text-electric-cyan mb-2">Fixed</div>
+          <p class="text-sm text-deep-navy/60">One-time investment</p>
+        </div>
+        
+        <div class="p-8 bg-electric-cyan rounded-2xl border-2 border-electric-cyan text-center transform scale-105 shadow-xl">
+          <div class="inline-block px-3 py-1 bg-deep-navy text-warm-sand rounded-full text-sm font-medium mb-4">Popular</div>
+          <h3 class="text-2xl font-display font-bold mb-4">Retainer</h3>
+          <p class="text-deep-navy/70 mb-6">Ongoing support with predictable monthly costs</p>
+          <div class="text-4xl font-display font-bold text-deep-navy mb-2">Monthly</div>
+          <p class="text-sm text-deep-navy/60">Continuous partnership</p>
+        </div>
+        
+        <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 text-center">
+          <h3 class="text-2xl font-display font-bold mb-4">Time & Materials</h3>
+          <p class="text-deep-navy/70 mb-6">Flexible engagement for evolving requirements</p>
+          <div class="text-4xl font-display font-bold text-rust mb-2">Hourly</div>
+          <p class="text-sm text-deep-navy/60">Maximum flexibility</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-32 px-6 bg-gradient-to-br from-deep-navy to-slate-blue text-warm-sand">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl font-display font-bold mb-6">Ready to Get Started?</h2>
+      <p class="text-xl text-warm-sand/80 mb-10">
+        Let's discuss how we can help you build better infrastructure
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="px-8 py-4 bg-electric-cyan text-deep-navy rounded-lg font-medium hover:scale-105 transition-all">
+          Schedule a Call
+        </a>
+        <a href="/projects" class="px-8 py-4 border-2 border-warm-sand text-warm-sand rounded-lg font-medium hover:bg-warm-sand hover:text-deep-navy transition-all">
+          View Our Work
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,175 @@
+---
+// pages/products.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const products = {
+  software: [
+    {
+      name: 'Magistrala',
+      tagline: 'Secure IoT Platform',
+      description: 'Enterprise-grade IoT platform for device management, identity and access control. Enables reliable data flows across cloud and edge using MQTT and CoAP protocols.',
+      features: ['Device Management', 'Access Control', 'MQTT & CoAP', 'Cloud & Edge'],
+      link: 'https://magistrala.absmach.eu',
+      external: true,
+      color: 'electric-cyan'
+    },
+    {
+      name: 'SuperMQ',
+      tagline: 'MQTT Messaging Core',
+      description: 'High-performance MQTT broker designed for IoT workloads. Supports MQTT, CoAP, WebSocket and industrial protocols with horizontal scalability.',
+      features: ['MQTT Broker', 'Multi-Protocol', 'Scalable', 'Real-time'],
+      link: '/supermq',
+      color: 'rust'
+    },
+    {
+      name: 'Propeller',
+      tagline: 'WebAssembly Orchestrator',
+      description: 'Serverless orchestration platform running WebAssembly workloads securely across cloud, edge devices and microcontrollers.',
+      features: ['WebAssembly', 'Edge Computing', 'Serverless', 'IoT Rules'],
+      link: '/propeller',
+      color: 'deep-navy'
+    },
+    {
+      name: 'mProxy',
+      tagline: 'Multi-Protocol Gateway',
+      description: 'Lightweight API gateway for IoT edge. Seamless communication across MQTT, CoAP, HTTP, and WebSocket with packet manipulation and authentication.',
+      features: ['Multi-Protocol', 'Edge Gateway', 'Authentication', 'Observability'],
+      link: '/mproxy',
+      color: 'electric-cyan'
+    }
+  ],
+  hardware: [
+    {
+      name: 'S0 Gateway',
+      tagline: 'Low-Power Edge Device',
+      description: 'RISC-V based low-power IoT gateway designed for constrained environments and battery-powered edge deployments.',
+      features: ['RISC-V', 'Low Power', 'Edge IoT', 'Compact'],
+      link: '/s0',
+      color: 'rust'
+    },
+    {
+      name: 'S1 Gateway',
+      tagline: 'Industrial Linux Gateway',
+      description: 'Powerful RISC-V industrial gateway running Linux. Robust connectivity and scalability for demanding edge and cloud integration.',
+      features: ['RISC-V', 'Linux', 'Industrial', 'Scalable'],
+      link: '/s1',
+      color: 'deep-navy'
+    }
+  ]
+};
+---
+
+<BaseLayout title="Products">
+  <!-- Hero -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-6xl md:text-7xl font-display font-bold mb-6">
+        Complete Infrastructure Stack
+      </h1>
+      <p class="text-2xl text-deep-navy/70 max-w-3xl mx-auto">
+        Open-source software and custom hardware for building secure, distributed systems
+      </p>
+    </div>
+  </section>
+
+  <!-- Software Products -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <h2 class="text-4xl font-display font-bold mb-4">Software</h2>
+        <p class="text-xl text-deep-navy/70">Production-ready platforms for IoT and edge computing</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        {products.software.map((product) => (
+          <div class="group p-10 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <h3 class="text-3xl font-display font-bold mb-2">{product.name}</h3>
+                <p class="text-deep-navy/60 font-medium">{product.tagline}</p>
+              </div>
+              {product.external ? (
+                <svg class="w-6 h-6 text-deep-navy/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              ) : null}
+            </div>
+            
+            <p class="text-deep-navy/70 mb-6 leading-relaxed">{product.description}</p>
+            
+            <div class="flex flex-wrap gap-2 mb-8">
+              {product.features.map((feature) => (
+                <span class="px-3 py-1 bg-deep-navy/5 text-deep-navy/70 rounded-full text-sm font-medium">
+                  {feature}
+                </span>
+              ))}
+            </div>
+            
+            <a 
+              href={product.link} 
+              target={product.external ? '_blank' : undefined}
+              class={`inline-flex items-center gap-2 px-6 py-3 bg-${product.color} text-deep-navy rounded-lg font-medium hover:scale-105 transition-all`}
+            >
+              Learn More
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Products -->
+  <section class="py-20 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <h2 class="text-4xl font-display font-bold mb-4">Hardware</h2>
+        <p class="text-xl text-warm-sand/70">RISC-V gateways for edge deployment</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        {products.hardware.map((product) => (
+          <div class="group p-10 bg-warm-sand text-deep-navy rounded-2xl border-2 border-warm-sand hover:border-electric-cyan transition-all hover:shadow-2xl">
+            <h3 class="text-3xl font-display font-bold mb-2">{product.name}</h3>
+            <p class="text-deep-navy/60 font-medium mb-6">{product.tagline}</p>
+            
+            <p class="text-deep-navy/70 mb-6 leading-relaxed">{product.description}</p>
+            
+            <div class="flex flex-wrap gap-2 mb-8">
+              {product.features.map((feature) => (
+                <span class="px-3 py-1 bg-deep-navy/10 text-deep-navy rounded-full text-sm font-medium">
+                  {feature}
+                </span>
+              ))}
+            </div>
+            
+            <a 
+              href={product.link}
+              class="inline-flex items-center gap-2 px-6 py-3 bg-deep-navy text-warm-sand rounded-lg font-medium hover:scale-105 transition-all"
+            >
+              Learn More
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-32 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl font-display font-bold mb-6">Need Custom Solutions?</h2>
+      <p class="text-xl text-deep-navy/70 mb-10">
+        We provide tailored implementations, integrations, and managed services
+      </p>
+      <a href="/contact" class="inline-block px-8 py-4 bg-deep-navy text-warm-sand rounded-lg font-medium hover:scale-105 transition-all">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+</BaseLayout>

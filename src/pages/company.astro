@@ -1,0 +1,228 @@
+---
+// pages/company.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const values = [
+  {
+    title: 'Open Source First',
+    description: 'We believe in transparency and community-driven innovation',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'
+  },
+  {
+    title: 'Security by Design',
+    description: 'Security is fundamental, not an afterthought',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+  },
+  {
+    title: 'Innovation at the Edge',
+    description: 'Pushing boundaries in distributed systems',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z'
+  },
+  {
+    title: 'Pragmatic Excellence',
+    description: 'Building production-ready solutions that work',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+  }
+];
+
+const team = [
+  {
+    role: 'Engineering',
+    description: 'Expert developers building high-performance distributed systems',
+    count: '15+'
+  },
+  {
+    role: 'Research',
+    description: 'PhDs and researchers advancing IoT and edge computing',
+    count: '8+'
+  },
+  {
+    role: 'Solutions',
+    description: 'Architects and consultants delivering customer success',
+    count: '5+'
+  }
+];
+---
+
+<BaseLayout title="Company">
+  <!-- Hero -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h1 class="text-6xl md:text-7xl font-display font-bold mb-6">
+            Building the Future of <span class="text-gradient">Distributed Infrastructure</span>
+          </h1>
+          <p class="text-xl text-deep-navy/70 leading-relaxed">
+            Since 2017, Abstract Machines has been delivering secure, open-source infrastructure for IoT and edge computing. Based in Paris, we serve enterprises, research institutions, and innovators across Europe and beyond.
+          </p>
+        </div>
+        
+        <div class="relative">
+          <div class="aspect-square bg-gradient-to-br from-electric-cyan/20 to-rust/20 rounded-3xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="py-32 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl font-display font-bold mb-8">Our Mission</h2>
+      <p class="text-2xl text-warm-sand/80 leading-relaxed">
+        To democratize access to enterprise-grade infrastructure through open-source innovation, enabling organizations of all sizes to build secure, scalable distributed systems.
+      </p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">What Drives Us</h2>
+        <p class="text-xl text-deep-navy/70">Core principles guiding our work</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {values.map((value) => (
+          <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-xl">
+            <div class="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-electric-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={value.icon}/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-display font-bold mb-3">{value.title}</h3>
+            <p class="text-deep-navy/70">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-32 px-6 bg-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Expert Team</h2>
+        <p class="text-xl text-deep-navy/70">Distributed across Europe, united by mission</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        {team.map((dept) => (
+          <div class="p-10 bg-white rounded-2xl text-center border-2 border-deep-navy/10">
+            <div class="text-6xl font-display font-bold text-electric-cyan mb-4">{dept.count}</div>
+            <h3 class="text-2xl font-display font-bold mb-3">{dept.role}</h3>
+            <p class="text-deep-navy/70">{dept.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Our Journey</h2>
+        <p class="text-xl text-deep-navy/70">Key milestones in our growth</p>
+      </div>
+      
+      <div class="space-y-12">
+        <div class="flex gap-8 items-start">
+          <div class="w-32 flex-shrink-0 text-right">
+            <div class="text-3xl font-display font-bold text-electric-cyan">2017</div>
+          </div>
+          <div class="flex-1 pb-8 border-l-2 border-electric-cyan/30 pl-8">
+            <h3 class="text-2xl font-display font-bold mb-2">Founded</h3>
+            <p class="text-deep-navy/70">Abstract Machines established in Paris, launching Mainflux (now Magistrala)</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-8 items-start">
+          <div class="w-32 flex-shrink-0 text-right">
+            <div class="text-3xl font-display font-bold text-electric-cyan">2020</div>
+          </div>
+          <div class="flex-1 pb-8 border-l-2 border-electric-cyan/30 pl-8">
+            <h3 class="text-2xl font-display font-bold mb-2">Enterprise Adoption</h3>
+            <p class="text-deep-navy/70">Deployed at Nokia, Intel, and Ericsson for production workloads</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-8 items-start">
+          <div class="w-32 flex-shrink-0 text-right">
+            <div class="text-3xl font-display font-bold text-electric-cyan">2023</div>
+          </div>
+          <div class="flex-1 pb-8 border-l-2 border-electric-cyan/30 pl-8">
+            <h3 class="text-2xl font-display font-bold mb-2">Research Leadership</h3>
+            <p class="text-deep-navy/70">Leading EU Horizon projects CONFIDENTIAL6G and Elastic</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-8 items-start">
+          <div class="w-32 flex-shrink-0 text-right">
+            <div class="text-3xl font-display font-bold text-electric-cyan">2025</div>
+          </div>
+          <div class="flex-1 pb-8 pl-8">
+            <h3 class="text-2xl font-display font-bold mb-2">Hardware Launch</h3>
+            <p class="text-deep-navy/70">Introducing S0 and S1 RISC-V gateways for edge deployment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="py-32 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-5xl font-display font-bold mb-6">Based in Paris</h2>
+          <p class="text-xl text-warm-sand/80 mb-8 leading-relaxed">
+            Our headquarters are located in the heart of Paris, one of Europe's leading tech hubs. We work with clients and partners across the continent and globally.
+          </p>
+          <div class="space-y-4 text-warm-sand/70">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-electric-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <div>
+                <div class="font-semibold text-warm-sand mb-1">Address</div>
+                141 Quai de Valmy, 75010 Paris, France
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-electric-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <div>
+                <div class="font-semibold text-warm-sand mb-1">Email</div>
+                info@absmach.eu
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="aspect-video bg-warm-sand/10 rounded-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-32 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl font-display font-bold mb-6">Join Our Mission</h2>
+      <p class="text-xl text-deep-navy/70 mb-10">
+        We're always looking for talented individuals who share our values
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/careers" class="px-8 py-4 bg-deep-navy text-warm-sand rounded-lg font-medium hover:scale-105 transition-all">
+          View Openings
+        </a>
+        <a href="/contact" class="px-8 py-4 border-2 border-deep-navy text-deep-navy rounded-lg font-medium hover:bg-deep-navy hover:text-warm-sand transition-all">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

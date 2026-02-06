@@ -1,0 +1,213 @@
+---
+// pages/projects.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    name: 'CONFIDENTIAL6G',
+    tagline: 'Quantum-Resistant Security for 6G Networks',
+    description: 'Developing cutting-edge cryptographic protocols and security mechanisms to ensure confidentiality in next-generation 6G networks. Building quantum-resistant libraries and architectural blueprints for secure telecommunications.',
+    status: 'Active',
+    year: '2023-2026',
+    funding: 'EU Horizon Europe',
+    areas: ['6G Security', 'Quantum Cryptography', 'Network Architecture', 'Privacy'],
+    logo: '/img/logos/confidential6G.jpg',
+    link: '/projects/confidential6g'
+  },
+  {
+    name: 'Elastic',
+    tagline: 'Next-Gen Network Orchestration',
+    description: 'Pioneering WebAssembly-based network orchestration with Confidential Computing for efficient, secure service delivery across 6G infrastructures. Enabling dynamic workload distribution from cloud to edge.',
+    status: 'Active',
+    year: '2023-2026',
+    funding: 'EU Horizon Europe',
+    areas: ['WebAssembly', 'Edge Computing', 'Confidential Computing', '6G'],
+    logo: '/img/logos/elastic.png',
+    link: '/projects/elastic'
+  },
+  {
+    name: 'EdgeX Foundry',
+    tagline: 'Open Source Edge Platform',
+    description: 'Contributing to the Linux Foundation\'s EdgeX Foundry project, providing edge intelligence and interoperability for IoT deployments. Magistrala integration enables seamless edge-cloud communication.',
+    status: 'Ongoing',
+    year: '2017-Present',
+    funding: 'Linux Foundation',
+    areas: ['Edge Computing', 'IoT', 'Open Source', 'Interoperability'],
+    link: 'https://www.edgexfoundry.org'
+  },
+  {
+    name: '6G-IA',
+    tagline: 'European 6G Industry Association',
+    description: 'Active participation in shaping Europe\'s 6G vision and standards. Contributing to industrial IoT use cases, security frameworks, and edge computing architectures for next-gen networks.',
+    status: 'Member',
+    year: '2021-Present',
+    funding: 'Industry Consortium',
+    areas: ['6G Standards', 'Industry Collaboration', 'Policy', 'Innovation'],
+    link: 'https://6g-ia.eu'
+  }
+];
+
+const researchAreas = [
+  {
+    title: 'Edge Intelligence',
+    description: 'Distributed AI and machine learning at the network edge',
+    icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
+  },
+  {
+    title: 'Confidential Computing',
+    description: 'Secure execution environments for sensitive workloads',
+    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
+  },
+  {
+    title: 'Network Slicing',
+    description: 'Dynamic resource allocation for heterogeneous services',
+    icon: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4'
+  },
+  {
+    title: 'Zero Trust Architecture',
+    description: 'Security models for distributed systems',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+  }
+];
+---
+
+<BaseLayout title="Projects">
+  <!-- Hero -->
+  <section class="py-32 px-6 bg-gradient-to-br from-deep-navy via-slate-blue to-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="text-6xl md:text-7xl font-display font-bold mb-6">
+        Research & Innovation
+      </h1>
+      <p class="text-2xl text-warm-sand/80 max-w-3xl">
+        Advancing edge computing, 6G networks, and secure distributed systems through European research programs
+      </p>
+    </div>
+  </section>
+
+  <!-- Active Projects -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Active Projects</h2>
+        <p class="text-xl text-deep-navy/70">Leading-edge research initiatives shaping the future</p>
+      </div>
+      
+      <div class="space-y-8">
+        {projects.map((project, index) => (
+          <div class="group p-10 bg-white rounded-2xl border-2 border-deep-navy/10 hover:border-electric-cyan transition-all hover:shadow-2xl">
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3 class="text-3xl font-display font-bold mb-2">{project.name}</h3>
+                    <p class="text-lg text-deep-navy/60 font-medium mb-4">{project.tagline}</p>
+                  </div>
+                  <span class="px-4 py-1.5 bg-electric-cyan/10 text-electric-cyan rounded-full text-sm font-medium">
+                    {project.status}
+                  </span>
+                </div>
+                
+                <p class="text-deep-navy/70 text-lg leading-relaxed">{project.description}</p>
+                
+                <div class="flex flex-wrap gap-2 pt-4">
+                  {project.areas.map((area) => (
+                    <span class="px-3 py-1 bg-deep-navy/5 text-deep-navy/70 rounded-full text-sm font-medium">
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div class="lg:col-span-4 space-y-4">
+                <div class="p-6 bg-warm-sand rounded-xl border border-deep-navy/10">
+                  <div class="space-y-3 text-sm">
+                    <div>
+                      <span class="text-deep-navy/60">Duration</span>
+                      <div class="font-semibold text-deep-navy">{project.year}</div>
+                    </div>
+                    <div>
+                      <span class="text-deep-navy/60">Funding</span>
+                      <div class="font-semibold text-deep-navy">{project.funding}</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <a 
+                  href={project.link}
+                  target={project.link.startsWith('http') ? '_blank' : undefined}
+                  class="block w-full px-6 py-3 bg-deep-navy text-warm-sand text-center rounded-lg font-medium hover:bg-deep-navy/90 transition-all group-hover:scale-105"
+                >
+                  Learn More
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Areas -->
+  <section class="py-32 px-6 bg-deep-navy text-warm-sand">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Research Focus Areas</h2>
+        <p class="text-xl text-warm-sand/70">Core competencies driving our innovation</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {researchAreas.map((area) => (
+          <div class="p-8 bg-warm-sand text-deep-navy rounded-2xl text-center">
+            <div class="w-16 h-16 bg-electric-cyan/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg class="w-8 h-8 text-electric-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={area.icon}/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-display font-bold mb-3">{area.title}</h3>
+            <p class="text-deep-navy/70 text-sm">{area.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications & Recognition -->
+  <section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-display font-bold mb-4">Impact & Recognition</h2>
+        <p class="text-xl text-deep-navy/70">Our work in the research community</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 text-center">
+          <div class="text-5xl font-display font-bold text-electric-cyan mb-2">25+</div>
+          <div class="text-deep-navy/70">Research Papers Published</div>
+        </div>
+        
+        <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 text-center">
+          <div class="text-5xl font-display font-bold text-rust mb-2">15+</div>
+          <div class="text-deep-navy/70">EU-Funded Projects</div>
+        </div>
+        
+        <div class="p-8 bg-white rounded-2xl border-2 border-deep-navy/10 text-center">
+          <div class="text-5xl font-display font-bold text-deep-navy mb-2">50+</div>
+          <div class="text-deep-navy/70">Research Partners</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-32 px-6 bg-gradient-to-br from-deep-navy to-slate-blue text-warm-sand">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl font-display font-bold mb-6">Collaborate With Us</h2>
+      <p class="text-xl text-warm-sand/80 mb-10">
+        Interested in partnering on research or joining a consortium?
+      </p>
+      <a href="/contact" class="inline-block px-8 py-4 bg-electric-cyan text-deep-navy rounded-lg font-medium hover:scale-105 transition-all">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+</BaseLayout>
